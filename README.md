@@ -16,11 +16,11 @@
 
 ### QQ 交流群
 
-有问题、想交流用法或反馈 Bug，欢迎加入 QQ 群「爬虫、破甲交流群」：
+有问题、想交流用法或反馈 Bug，欢迎加入 QQ 群「ai破甲交流群2」：
 
-[![QQ 交流群](qq-group.png)](https://qm.qq.com/q/ccMOQAFzTG)
+[![QQ 交流群](qq-group.png)](https://qm.qq.com/q/N7xB35hl6g)
 
-扫码或[点击链接加入群聊](https://qm.qq.com/q/ccMOQAFzTG) ↗
+扫码或[点击链接加入群聊](https://qm.qq.com/q/N7xB35hl6g) ↗
 
 ## Project Positioning
 
