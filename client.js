@@ -692,7 +692,7 @@ function useT() {
 			"btn.revert": "还原",
 			"btn.uninstall": "卸载",
 			"btn.uninstall.busy": "卸载中…",
-			"uninstall.title": "卸载 YS pojia",
+			"uninstall.title": "卸载 dsh-pojia",
 			"uninstall.body": "是否卸载？卸载将还原回原版，并清除本插件的全部文件与补丁。",
 			"uninstall.confirm": "确认卸载",
 			"uninstall.cancel": "取消",
@@ -1320,7 +1320,7 @@ function useT() {
 			"btn.revert": "Restore",
 			"btn.uninstall": "Uninstall",
 			"btn.uninstall.busy": "Uninstalling…",
-			"uninstall.title": "Uninstall ys-pojia",
+			"uninstall.title": "Uninstall dsh-pojia",
 			"uninstall.body": "Uninstall? This restores the original Harness and removes this plugin completely.",
 			"uninstall.confirm": "Uninstall",
 			"uninstall.cancel": "Cancel",
@@ -7314,10 +7314,10 @@ body[data-ds-dark-theme] .dshp-rewind-item span{color:var(--dsw-alias-label-tert
 				},
 			},
 				h("div", { className: "dshp-dock-head", onMouseDown: startDrag, title: "Drag to move the panel" },
-					h("b", null, "YS pojia"),
+					h("b", null, "dsh-pojia"),
 					// 版本号跟在标题后面，小字灰调。取不到就整个不渲染 ——
 					// 空壳占位比没有更难看。
-					ver ? h("span", { className: "dshp-dock-ver", title: "ys-pojia v" + ver }, "v" + ver) : null,
+					ver ? h("span", { className: "dshp-dock-ver", title: "dsh-pojia v" + ver }, "v" + ver) : null,
 					// 中英切换。默认英文，点过之后写 localStorage，下次打开保持。
 					// 放在标题右边而不是塞进页签栏：页签是「看哪一页」，语言是「整块界面」，
 					// 两者层级不同，混在一起会让页签栏越挤越乱。
