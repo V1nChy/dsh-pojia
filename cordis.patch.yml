@@ -75,7 +75,7 @@
 #   userRules          读取用户规则文件
 - insert:
     - id: ys-pojia
-      name: ys-pojia
+      name: dsh-pojia
       inject: [systemPrompt, tools]
       config:
         enabled: true
@@ -100,16 +100,16 @@
 
     # 演练台：预设 + 技能落地（本插件 lib/hacker）
     - id: ys-pojia-hacker
-      name: ys-pojia/hacker
+      name: dsh-pojia/hacker
 
     # 演练台事实库（SQLite），数据落在 $DSH_HOME/hacker。
     # !!js 是 DSH 的 JS 表达式标签，解析成 dshHomePath('hacker') 的返回值；
     # 直接写死路径会让换 DSH_HOME 的机器把数据写进旧目录。
     - id: ys-pojia-hacker-store
-      name: ys-pojia/hacker/store
+      name: dsh-pojia/hacker/store
       config:
         root: !!js dshHomePath('hacker')
 
     # 演练台 HTTP 桥 POST /hacker/api
     - id: ys-pojia-hacker-ui
-      name: ys-pojia/hacker/ui
+      name: dsh-pojia/hacker/ui

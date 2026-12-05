@@ -174,7 +174,7 @@
     instructionHint: true
 
 - id: hacker-tools
-  name: 'ys-pojia/hacker/tools'
+  name: 'dsh-pojia/hacker/tools'
 - id: agent-instructions
   name: '@deepseek-ai/dsh-agent-instructions'
   config:

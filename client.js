@@ -1,4 +1,4 @@
-﻿window.__ModuleLoader__.load({ id: "ys-pojia", factory: (require) => {
+window.__ModuleLoader__.load({ id: "dsh-pojia", factory: (require) => {
 
 		var module = { exports: {} };
 		var exports = module.exports;
@@ -560,9 +560,9 @@ function useT() {
 
 			// ── 三模式（preset 层，与引擎档位是两个维度）──
 
-			"dock.toggle": "YS pojia",
-			"dock.newSession": "YS pojia",
-			"dock.inSession": "YS pojia",
+			"dock.toggle": "dsh-pojia",
+			"dock.newSession": "dsh-pojia",
+			"dock.inSession": "dsh-pojia",
 			"dock.hacker": "嘿客模式",
 			"dock.full": "全面浏览",
 			"dock.close": "收起",
@@ -1188,9 +1188,9 @@ function useT() {
 			"engine.saveFail": "Save failed: ",
 
 
-			"dock.toggle": "YS Armor",
-			"dock.newSession": "YS Armor",
-			"dock.inSession": "YS Armor",
+			"dock.toggle": "dsh-pojia",
+			"dock.newSession": "dsh-pojia",
+			"dock.inSession": "dsh-pojia",
 			"dock.hacker": "Hacker mode",
 			"dock.full": "Full view",
 			"dock.close": "Collapse",
