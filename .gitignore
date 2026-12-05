@@ -13,7 +13,7 @@ misc-settings.json
 *.db-shm
 
 # Local template library (user content, too large for repo)
-pojia-templates/
+pojia-templates/*
 !pojia-templates/.gitkeep
 
 # Node
