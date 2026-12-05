@@ -3404,8 +3404,8 @@ function HostStatusCard(props) {
     level === "exact" ? "is-ok" : level === "minor" ? "is-warn" : level === "cross" ? "is-bad" : "is-mute";
 
   // ── 补丁进度 ──
-  const applied = Number(s.display_applied != null ? s.display_applied : s.patches_applied || 0);
-  const total = Number(s.display_total != null ? s.display_total : s.patches_total || 0);
+  const applied = Number(s.patches_applied != null ? s.patches_applied : s.display_applied || 0);
+  const total = Number(s.patches_total != null ? s.patches_total : s.display_total || 0);
   const drifted = Number(s.display_drifted != null ? s.display_drifted : s.patches_drifted || 0);
   const pct = total > 0 ? Math.max(0, Math.min(100, Math.round((applied / total) * 100))) : 0;
 
