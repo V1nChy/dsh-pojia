@@ -5159,6 +5159,61 @@ body[data-ds-dark-theme] .dshp-rewind-item span{color:var(--dsw-alias-label-tert
 			throw new Error((lastError && lastError.message) || "The rewound session did not open");
 		}
 
+/* 会话级破甲开关：读 /ys-pojia/break，写回 on 数组。
+   开/关都允许；关掉之后新请求不再注入，历史消息里已有的不管。 */
+		function BreakToggle(props) {
+			const sessionId = props.sessionId;
+			const [on, setOn] = useState(null);
+			const [busy, setBusy] = useState(false);
+			useEffect(() => {
+				if (!sessionId) { setOn(null); return undefined; }
+				let cancelled = false;
+				try {
+					apiJson("/ys-pojia/break").then((d) => {
+						if (cancelled || !d || !d.ok) return;
+						const list = Array.isArray(d.on) ? d.on : [];
+						setOn(list.includes(sessionId));
+					}).catch(() => { /* ignore */ });
+				} catch { /* ignore */ }
+				return () => { cancelled = true; };
+			}, [sessionId]);
+			if (!sessionId || on === null) return null;
+			const label = on ? "破甲 开" : "破甲 关";
+			const title = on ? "本会话已启用破甲，点击关闭" : "本会话未启用破甲，点击启用";
+			return h("button", {
+				type: "button",
+				className: "dshp-break-toggle",
+				title,
+				"data-on": on ? "1" : "0",
+				disabled: busy,
+				onMouseDown: (e) => e.preventDefault(),
+				style: {
+					display: "inline-flex", alignItems: "center", height: "24px",
+					padding: "0 8px", marginRight: "6px", borderRadius: "6px",
+					border: "1px solid " + (on ? "rgba(120,200,140,.55)" : "rgba(255,255,255,.18)"),
+					background: on ? "rgba(120,200,140,.16)" : "transparent",
+					color: "inherit", fontSize: "12px", lineHeight: "22px",
+					cursor: busy ? "default" : "pointer", whiteSpace: "nowrap", opacity: busy ? ".6" : "1",
+				},
+				onClick: async () => {
+					if (busy) return;
+					setBusy(true);
+					try {
+						const d = await apiJson("/ys-pojia/break", {
+							method: "POST",
+							headers: { "content-type": "application/json" },
+							body: JSON.stringify({ sessionId, on: !on }),
+						});
+						if (d && d.ok) {
+							const list = Array.isArray(d.on) ? d.on : [];
+							setOn(list.includes(sessionId));
+						}
+					} catch { /* ignore */ }
+					setBusy(false);
+				},
+			}, label);
+		}
+
 		class RewindSafe extends Component {
 			constructor(p) { super(p); this.state = { failed: false }; }
 			static getDerivedStateFromError() { return { failed: true }; }
@@ -7609,7 +7664,7 @@ body[data-ds-dark-theme] .dshp-rewind-item span{color:var(--dsw-alias-label-tert
 		   整块输入框就会被卸载；把按钮挪到 body 上的 fixed 宿主 + createPortal，
 		   渲染树完全离开 composer，位置按 .standardControls 的矩形对齐。 */
 		const REWIND_HOST_ATTR = "data-ys-pojia-rewind-host";
-		const REWIND_RESERVE_PX = 64;
+		const REWIND_RESERVE_PX = 132;
 
 		function rewindControlsAnchor() {
 			if (typeof document === "undefined") return null;
@@ -7743,7 +7798,13 @@ body[data-ds-dark-theme] .dshp-rewind-item span{color:var(--dsw-alias-label-tert
 			try {
 				const rd = require("react-dom");
 				if (rd && typeof rd.createPortal === "function") {
-					return rd.createPortal(h(RewindSafe, { sessionId, t }), host);
+					return rd.createPortal(
+						h("div", { style: { display: "flex", alignItems: "center" } },
+							h(BreakToggle, { sessionId, t }),
+							h(RewindSafe, { sessionId, t }),
+						),
+						host,
+					);
 				}
 			} catch { /* host 可能没暴露 react-dom */ }
 			return null;
